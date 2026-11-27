@@ -33,12 +33,12 @@ export abstract class BydecType<T> {
         }
     }
 
-    refine(fn: (v: T) => boolean, msg: string): this {
+    refine(check: Check<T>): this {
         const clone = Object.assign(
             Object.create(Object.getPrototypeOf(this)),
             this
         );
-        clone.checks = [...this.checks, { fn, msg }];
+        clone.checks = [...this.checks, check];
 
         return clone;
     }
